@@ -1,0 +1,26 @@
+ * Readme
+
+Template per progetti in C 
+breve checklist di elementi base del progetto
+
+main.c:
+naturalmente il file principale dove parte il progetto
+potrebbe non servire un file header se tutte le dichiarazioni sono state fatte nei file esterni
+
+error.c:
+uno dei piú importanti per evitare crash improvvisi uso di:
+variabile globale errno e atexit() errno.h
+strerror() in string.h
+estenderei in base al progetto gli errori oltre 133 posso creare errori custom
+
+valid.c:
+la validazione potrei farla in error.c o farne una a parte controllare i dati in
+ input il tipo di dati e sopratutto evitare i dati vuoti
+
+inizializzare le variabili e sopratutto i puntatori
+con ptr = malloc(dimensione)
+ptr = calloc(dim 1 elemento, n elementi)
+ptr = realloc(ptr,dim)
+
+in base alle librerie usate creare una libreria personalizzata per il progetto 
+string.h -> mystring.h / nomeprogettostring.h

@@ -5,7 +5,11 @@
 
 int main(int argc, char ** argv){
 
-	errno = 0;	
+	errno = 0;
+
+	int code = 0;
+
+	code = atoi(argv[2]);		
 
 	FILE *f;	
 	f = fopen(argv[1],"r");	
@@ -30,13 +34,13 @@ int main(int argc, char ** argv){
 		
 		if (c != ' '){
 			if( ( c >= 'a' ) && (c <= 'z' ) ){
-				c = c - 13;
+				c = c - code;
 				c = ( c < 'a' ) ? ( c + 26) : c;			
 			}
 			else if ( (c >= 'A') && (c <= 'Z' ) ){
 
-				c = c - 13;
-				c = ( c <= 'A'  ) ? c + 26 : c;
+				c = c - code;
+				c = ( c < 'A'  ) ? c + 26 : c;
 
 			}
 		}
@@ -46,5 +50,6 @@ int main(int argc, char ** argv){
 
 	}
 	fclose(f);
-	printf("\n%d %c",('c' - 13),( 'c' - 13 ));
+//	printf("\n%d %c",('c' - code ),( 'c' - code ));
+
 }
